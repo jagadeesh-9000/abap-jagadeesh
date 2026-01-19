@@ -1,0 +1,69 @@
+managed implementation in class zbp_i_student_view unique;
+strict ( 2 );
+with draft;
+
+
+define behavior for ZI_STUDENT_VIEW
+persistent table zcim_abap
+
+draft table zcim_dr
+
+lock master total etag last_changed_at
+authorization master ( instance )
+etag master local_last_changed_at
+{
+  create ( authorization : global );
+  update;
+  delete;
+
+  draft action Activate;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  field ( readonly, numbering : managed ) Id;
+  action ( features : instance ) setAdmitted result [1] $self;
+  association _academicres { create; }
+
+  validation validateAge on save { field Age; create; }
+
+  determination updateCourseDuration on save { create; update; field Course; }
+
+determination updateFee on save {
+ create;
+ update;
+ field Course;
+ }
+
+  mapping for zcim_abap
+    {
+      Id             = id;
+      Firstname      = firstname;
+      Lastname       = lastname;
+      Age            = age;
+      Course         = course;
+      Fee            = fee;
+      Courseduration = courseduration;
+      Status         = status;
+      Gender         = gender;
+      Dob            = dob;
+    }
+}
+
+define behavior for ZI_AR_s
+persistent table zcim_abap_ar
+draft table zcim_ar__d
+lock dependent by _student
+authorization dependent by _student
+//etag master <field_name>
+{
+  update;
+  delete;
+  association _student;
+
+  field ( readonly ) Id;
+  field ( readonly ) course_desc;
+  field ( readonly ) semester_desc;
+  field ( readonly ) semres_desc;
+}

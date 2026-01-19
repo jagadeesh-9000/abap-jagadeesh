@@ -1,0 +1,5 @@
+CLASS zbp_i_student_view DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zi_student_view.
+ENDCLASS.
+
+CLASS zbp_i_student_view IMPLEMENTATION.
+ENDCLASS.

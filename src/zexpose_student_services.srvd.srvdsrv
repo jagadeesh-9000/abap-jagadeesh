@@ -1,0 +1,5 @@
+@EndUserText.label: 'EXPOSE'
+define service ZEXPOSE_STUDENT_SERVICES {
+  expose ZI_STUDENT_VIEW;
+  expose ZI_AR_s;
+}
